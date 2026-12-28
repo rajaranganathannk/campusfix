@@ -7,6 +7,9 @@ const STATUSES = ["pending", "in-progress", "resolved"];
 export default function DashboardPage({ user, onLogout }) {
   const [complaints, setComplaints] = useState([]);
   const [filters, setFilters] = useState({ status: "", category: "" });
+  const [search, setSearch] = useState("");
+  const [editingId, setEditingId] = useState(null);
+  const [remarkDraft, setRemarkDraft] = useState("");
   const [form, setForm] = useState({
     title: "",
     description: "",
@@ -71,6 +74,12 @@ export default function DashboardPage({ user, onLogout }) {
     }
   }
 
+  async function saveRemark(id) {
+    await handleUpdate(id, { adminRemarks: remarkDraft });
+    setEditingId(null);
+    setRemarkDraft("");
+  }
+
   async function handleDelete(id) {
     setError("");
     setMessage("");
@@ -82,6 +91,15 @@ export default function DashboardPage({ user, onLogout }) {
       setError(err.message);
     }
   }
+
+  const visibleComplaints = complaints.filter((c) => {
+    const q = search.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      c.title.toLowerCase().includes(q) ||
+      c.location.toLowerCase().includes(q)
+    );
+  });
 
   return (
     <div className="container">
@@ -158,6 +176,12 @@ export default function DashboardPage({ user, onLogout }) {
         <div className="section-header">
           <h2>{isAdmin ? "All Campus Complaints" : "My Complaints"}</h2>
           <div className="filters">
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search title or location..."
+            />
             <select
               value={filters.status}
               onChange={(e) => setFilters({ ...filters, status: e.target.value })}
@@ -181,11 +205,11 @@ export default function DashboardPage({ user, onLogout }) {
 
         {loading ? (
           <p className="muted">Loading complaints...</p>
-        ) : complaints.length === 0 ? (
+        ) : visibleComplaints.length === 0 ? (
           <p className="muted">No complaints found.</p>
         ) : (
           <div className="complaint-list">
-            {complaints.map((c) => (
+            {visibleComplaints.map((c) => (
               <div key={c._id} className="complaint-item">
                 <div className="complaint-top">
                   <div>
@@ -204,6 +228,32 @@ export default function DashboardPage({ user, onLogout }) {
                   </p>
                 )}
 
+                {isAdmin && editingId === c._id && (
+                  <div className="actions">
+                    <input
+                      type="text"
+                      value={remarkDraft}
+                      onChange={(e) => setRemarkDraft(e.target.value)}
+                      placeholder="Write admin remark..."
+                    />
+                    <button
+                      className="btn primary"
+                      onClick={() => saveRemark(c._id)}
+                    >
+                      Save
+                    </button>
+                    <button
+                      className="btn secondary"
+                      onClick={() => {
+                        setEditingId(null);
+                        setRemarkDraft("");
+                      }}
+                    >
+                      Cancel
+                    </button>
+                  </div>
+                )}
+
                 <div className="actions">
                   {isAdmin && (
                     <>
@@ -218,11 +268,11 @@ export default function DashboardPage({ user, onLogout }) {
                       <button
                         className="btn secondary"
                         onClick={() => {
-                          const note = window.prompt("Admin remarks:", c.adminRemarks || "");
-                          if (note !== null) handleUpdate(c._id, { adminRemarks: note });
+                          setEditingId(c._id);
+                          setRemarkDraft(c.adminRemarks || "");
                         }}
                       >
-                        Add Remark
+                        {c.adminRemarks ? "Edit Remark" : "Add Remark"}
                       </button>
                     </>
                   )}
