@@ -49,7 +49,7 @@ export default function DashboardPage({ user, onLogout }) {
         body: JSON.stringify(form),
       });
       setForm({ title: "", description: "", category: "Wi-Fi", location: "" });
-      setMessage("Complaint submitted successfully.");
+      setMessage("Submitted. Admin will review it soon.");
       loadComplaints();
     } catch (err) {
       setError(err.message);
@@ -111,7 +111,7 @@ export default function DashboardPage({ user, onLogout }) {
                 required
                 value={form.title}
                 onChange={(e) => setForm({ ...form, title: e.target.value })}
-                placeholder="e.g., Wi-Fi down in Block B"
+                placeholder="e.g. Fan not working in IT Dept Lab 2"
               />
             </label>
             <label>
@@ -132,7 +132,7 @@ export default function DashboardPage({ user, onLogout }) {
                 required
                 value={form.location}
                 onChange={(e) => setForm({ ...form, location: e.target.value })}
-                placeholder="e.g., Hostel Block B, Room 204"
+                placeholder="e.g. Main Block, 2nd Floor / Boys Hostel"
               />
             </label>
             <label className="full-width">
@@ -142,7 +142,7 @@ export default function DashboardPage({ user, onLogout }) {
                 rows="3"
                 value={form.description}
                 onChange={(e) => setForm({ ...form, description: e.target.value })}
-                placeholder="Describe the issue clearly..."
+                placeholder="What happened and since when?"
               />
             </label>
             <div className="full-width">

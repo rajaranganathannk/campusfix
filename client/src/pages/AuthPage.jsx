@@ -38,7 +38,7 @@ export default function AuthPage({ onAuth }) {
     <div className="auth-wrapper">
       <div className="card auth-card">
         <h1>CampusFix</h1>
-        <p className="subtitle">Campus Complaint Management System</p>
+        <p className="subtitle">FXEC Maintenance & Complaint Portal</p>
 
         {error && <div className="alert error">{error}</div>}
 
@@ -52,7 +52,7 @@ export default function AuthPage({ onAuth }) {
                   required
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  placeholder="Enter your name"
+                  placeholder="e.g. Raja Ranganathan"
                 />
               </label>
               <label>
@@ -75,7 +75,7 @@ export default function AuthPage({ onAuth }) {
               required
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
-              placeholder="you@college.edu"
+              placeholder="name@fxec.ac.in"
             />
           </label>
 
@@ -87,7 +87,7 @@ export default function AuthPage({ onAuth }) {
               minLength={6}
               value={form.password}
               onChange={(e) => setForm({ ...form, password: e.target.value })}
-              placeholder="Minimum 6 characters"
+              placeholder="6+ characters"
             />
           </label>
 
