@@ -1,24 +1,25 @@
-# CampusFix - Campus Complaint Management System
+# CampusFix
 
-A full-stack MERN application for submitting, tracking, and resolving campus complaints with role-based access control.
+A campus complaint portal built with the MERN stack so students at Francis Xavier Engineering College can report hostel, Wi-Fi, classroom, or maintenance issues and track when they get fixed.
 
-## Tech Stack
-- Frontend: React 18, Vite
-- Backend: Node.js, Express.js, JWT, bcryptjs
-- Database: MongoDB Atlas (Mongoose)
+I built this as a full-stack alternative to a PocketBase-based project, switching to MongoDB Atlas because I didn't want to install a local MongoDB service on my machine.
 
-## Features
-- JWT authentication (Register / Login / Session restore)
-- Role-based dashboards (student and admin)
-- Students: submit, view, filter, and delete their own complaints
-- Admins: view all complaints, filter by status/category, update status (pending, in-progress, resolved), add remarks, and delete complaints
+## Stack
+- Frontend: React + Vite (using plain fetch instead of Axios)
+- Backend: Node.js, Express, JWT auth, bcryptjs
+- Database: MongoDB Atlas with Mongoose
 
-## Local Setup
-1. Install dependencies:
-   npm run install:all
-2. Copy .env.example to .env and fill in MONGO_URI and JWT_SECRET.
-3. Run the backend (Terminal 1):
-   npm run dev:server
-4. Run the frontend (Terminal 2):
-   npm run dev:client
-5. Open http://localhost:5173 (API status at http://localhost:5000/).
+## How it works
+- **Students** can sign up, raise a complaint with a category and location, filter their list, and delete entries if needed.
+- **Admins** see all campus complaints, filter by status or category, move issues from `pending` to `in-progress` or `resolved`, leave remarks, and delete tickets.
+
+## Running it locally
+1. Install packages for both client and server:
+   `npm run install:all`
+2. Copy `.env.example` to `.env` and add your `MONGO_URI` and a random `JWT_SECRET`.
+3. Start the backend in one terminal:
+   `npm run dev:server`
+   (Health check: `http://localhost:5000/api/health` — I also added a simple JSON message at `/` so it doesn't throw a 404 when opened directly.)
+4. Start the frontend in another terminal:
+   `npm run dev:client`
+   Open `http://localhost:5173`.
