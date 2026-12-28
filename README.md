@@ -21,4 +21,4 @@ A full-stack MERN application for submitting, tracking, and resolving campus com
    npm run dev:server
 4. Run the frontend (Terminal 2):
    npm run dev:client
-5. Open http://localhost:5173.
+5. Open http://localhost:5173 (API status at http://localhost:5000/).
